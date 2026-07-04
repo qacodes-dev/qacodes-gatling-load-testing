@@ -1,0 +1,28 @@
+# sbt / Scala build output
+target/
+project/target/
+project/project/
+**/target/
+
+# sbt server / BSP
+.bsp/
+
+# Gatling generated reports (regenerated per run)
+# (kept under target/, but be explicit)
+results/
+
+# Local environment config (never commit real values)
+.env
+
+# Metals / IDE
+.metals/
+.bloop/
+.idea/
+*.iml
+.vscode/
+
+# OS cruft
+.DS_Store
+
+# Logs
+*.log

@@ -1,0 +1,69 @@
+name: Gatling load test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    # On-demand full load runs — override the light PR defaults here.
+    inputs:
+      users:
+        description: "Target virtual users / arrival rate"
+        default: "5"
+      ramp:
+        description: "Ramp-up seconds"
+        default: "10"
+      duration:
+        description: "Steady-state hold seconds"
+        default: "20"
+
+# Light profile keeps PR/push runs fast and reliably green. Scheduled or manual
+# (workflow_dispatch) runs can dial these up via the inputs above.
+env:
+  USERS: ${{ github.event.inputs.users || '5' }}
+  RAMP: ${{ github.event.inputs.ramp || '10' }}
+  DURATION: ${{ github.event.inputs.duration || '20' }}
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: sbt
+
+      - name: Set up sbt
+        uses: sbt/setup-sbt@v1
+
+      - name: Start demo-shop stub (SUT for CI)
+        run: |
+          python3 ci/stub_server.py 8080 &
+          echo "STUB_PID=$!" >> "$GITHUB_ENV"
+          # Wait until the stub answers before starting the load run (no hard sleep).
+          for i in $(seq 1 30); do
+            if curl -fs http://127.0.0.1:8080/health >/dev/null; then
+              echo "stub is up"; break
+            fi
+            sleep 1
+          done
+
+      - name: Run Gatling simulations
+        env:
+          # Real runs target the demo shop API via BASE_URL; CI points it at the
+          # local stub so the job is hermetic and green. Repository secret
+          # BASE_URL (if set) still wins for scheduled full-load runs.
+          BASE_URL: ${{ secrets.BASE_URL || 'http://127.0.0.1:8080' }}
+        run: sbt Gatling/test
+
+      - name: Upload Gatling HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gatling-report
+          path: target/gatling
+          if-no-files-found: warn

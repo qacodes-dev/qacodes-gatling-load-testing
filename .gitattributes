@@ -1,0 +1,13 @@
+# Normalise line endings so the suite behaves identically on macOS, Linux and
+# Windows checkouts (feeder CSV/JSON parsing and shell scripts are LF-sensitive).
+* text=auto eol=lf
+
+*.scala text eol=lf
+*.sbt   text eol=lf
+*.conf  text eol=lf
+*.json  text eol=lf
+*.csv   text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf

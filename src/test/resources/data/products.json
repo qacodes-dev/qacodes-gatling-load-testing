@@ -1,0 +1,12 @@
+[
+  { "productId": "SKU-1001", "productName": "Aurora Wireless Headphones", "price": 129.99 },
+  { "productId": "SKU-1002", "productName": "Nimbus Mechanical Keyboard", "price": 89.50 },
+  { "productId": "SKU-1003", "productName": "Vertex 4K Monitor 27\"", "price": 349.00 },
+  { "productId": "SKU-1004", "productName": "Cobalt USB-C Hub", "price": 39.95 },
+  { "productId": "SKU-1005", "productName": "Lumen Desk Lamp", "price": 54.25 },
+  { "productId": "SKU-1006", "productName": "Pulse Fitness Tracker", "price": 74.99 },
+  { "productId": "SKU-1007", "productName": "Drift Ergonomic Mouse", "price": 45.00 },
+  { "productId": "SKU-1008", "productName": "Echo Portable Speaker", "price": 62.30 },
+  { "productId": "SKU-1009", "productName": "Halo Webcam 1080p", "price": 58.75 },
+  { "productId": "SKU-1010", "productName": "Terra Laptop Stand", "price": 33.40 }
+]

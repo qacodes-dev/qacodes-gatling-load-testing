@@ -1,0 +1,17 @@
+{
+  "userId": "${userId}",
+  "cartId": "${cartId}",
+  "currency": "USD",
+  "items": [
+    {
+      "productId": "${productId}",
+      "name": "${productName}",
+      "quantity": ${quantity},
+      "unitPrice": ${price}
+    }
+  ],
+  "payment": {
+    "method": "card",
+    "token": "tok_test_visa"
+  }
+}
